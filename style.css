@@ -1,0 +1,193 @@
+/* ---------- Variables ---------- */
+:root {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --column-bg: #e2e7f0;
+  --text: #1c2333;
+  --text-muted: #5b6579;
+  --border: #cfd6e3;
+  --accent: #2f5bea;
+  --accent-hover: #2447c0;
+
+  --priority-high-bg: #fde4e4;
+  --priority-high-text: #b42323;
+  --priority-medium-bg: #fff1d6;
+  --priority-medium-text: #8a5a00;
+  --priority-low-bg: #dff5e6;
+  --priority-low-text: #1d7a3d;
+
+  --radius: 8px;
+  --gap: 1rem;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Header & form ---------- */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 1rem 1.5rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.task-input,
+.priority-select,
+.add-button {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.task-input {
+  min-width: 240px;
+}
+
+.task-input:focus-visible,
+.priority-select:focus-visible,
+.add-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.add-button {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: var(--accent-hover);
+}
+
+/* ---------- Board ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.column {
+  background: var(--column-bg);
+  border-radius: var(--radius);
+  padding: 1rem;
+  min-height: 400px; /* empty columns still look like a drop area */
+}
+
+.column-title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+}
+
+.task-count {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ---------- Task card ---------- */
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+}
+
+.task-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.due-date {
+  color: var(--text-muted);
+}
+
+/* ---------- Priority labels ---------- */
+.priority {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.priority-high {
+  background: var(--priority-high-bg);
+  color: var(--priority-high-text);
+}
+
+.priority-medium {
+  background: var(--priority-medium-bg);
+  color: var(--priority-medium-text);
+}
+
+.priority-low {
+  background: var(--priority-low-bg);
+  color: var(--priority-low-text);
+}
+
+/* ---------- Stretch goal: stack columns on small screens ---------- */
+@media (max-width: 700px) {
+  .board {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .column {
+    min-height: 150px;
+  }
+}
