@@ -11,13 +11,17 @@
   <header class="app-header">
     <h1 class="app-title">TaskFlow</h1>
 
-    <form class="task-form">
-      <input class="task-input" type="text" placeholder="What needs doing?">
-      <select class="priority-select">
+    <form class="task-form" id="task-form">
+      <label class="visually-hidden" for="task-input">Task title</label>
+      <input class="task-input" id="task-input" type="text" placeholder="What needs doing?">
+
+      <label class="visually-hidden" for="priority-select">Priority</label>
+      <select class="priority-select" id="priority-select">
         <option value="low">Low</option>
-        <option value="medium">Medium</option>
+        <option value="medium" selected>Medium</option>
         <option value="high">High</option>
       </select>
+
       <button class="add-button" type="submit">Add task</button>
     </form>
   </header>
@@ -27,22 +31,46 @@
     <section class="column" id="todo">
       <h2 class="column-title">To Do <span class="task-count">(3)</span></h2>
       <div class="task-list">
-        <!-- cards go here -->
+        <article class="task-card">
+          <h3 class="task-title">Design login screen</h3>
+          <div class="task-meta">
+            <span class="priority priority-high">High</span>
+            <time class="due-date" datetime="2026-12-28">Due 28 Dec</time>
+          </div>
+        </article>
+
+        <article class="task-card">
+          <h3 class="task-title">Write project README</h3>
+          <div class="task-meta">
+            <span class="priority priority-low">Low</span>
+            <time class="due-date" datetime="2026-12-30">Due 30 Dec</time>
+          </div>
+        </article>
+
+        <article class="task-card">
+          <h3 class="task-title">Plan sprint backlog</h3>
+          <div class="task-meta">
+            <span class="priority priority-medium">Medium</span>
+            <time class="due-date" datetime="2026-12-29">Due 29 Dec</time>
+          </div>
+        </article>
       </div>
     </section>
 
     <section class="column" id="in-progress">
       <h2 class="column-title">In Progress <span class="task-count">(2)</span></h2>
-      <div class="task-list"></div>
-    </section>
+      <div class="task-list">
+        <article class="task-card">
+          <h3 class="task-title">Build Kanban column layout</h3>
+          <div class="task-meta">
+            <span class="priority priority-high">High</span>
+            <time class="due-date" datetime="2026-12-24">Due 24 Dec</time>
+          </div>
+        </article>
 
-    <section class="column" id="done">
-      <h2 class="column-title">Done <span class="task-count">(1)</span></h2>
-      <div class="task-list"></div>
-    </section>
-
-  </main>
-
-  <script src="script.js"></script>
-</body>
-</html>
+        <article class="task-card">
+          <h3 class="task-title">Choose colour palette</h3>
+          <div class="task-meta">
+            <span class="priority priority-medium">Medium</span>
+            <time class="due-date" datetime="2026-12-25">Due 25 Dec</time>
+          </div>
