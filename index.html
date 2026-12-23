@@ -3,13 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TaskFlow – Kanban Board</title>
+  <title>TaskFlow – Collaborative Sprint & Kanban Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="app-header">
-    <h1 class="app-title">TaskFlow</h1>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1 class="app-title">TaskFlow</h1>
+        <p class="app-subtitle">Sprint 1 · Collaborative Kanban Workspace</p>
+      </div>
+    </div>
 
     <form class="task-form" id="task-form">
       <label class="visually-hidden" for="task-input">Task title</label>
@@ -22,55 +31,124 @@
         <option value="high">High</option>
       </select>
 
-      <button class="add-button" type="submit">Add task</button>
+      <button class="add-button" type="submit">+ Add task</button>
     </form>
   </header>
 
+  <section class="stats" aria-label="Sprint summary">
+    <div class="stat">
+      <span class="stat-number">6</span>
+      <span class="stat-label">Total tasks</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">2</span>
+      <span class="stat-label">In progress</span>
+    </div>
+    <div class="stat stat-wide">
+      <div class="stat-row">
+        <span class="stat-label">Sprint progress</span>
+        <span class="stat-number stat-small">17%</span>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17" aria-label="Sprint progress">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </section>
+
   <main class="board">
 
-    <section class="column" id="todo">
-      <h2 class="column-title">To Do <span class="task-count">(3)</span></h2>
+    <section class="column column-todo" id="todo">
+      <h2 class="column-title">
+        <span class="column-dot" aria-hidden="true"></span>
+        To Do <span class="task-count">(3)</span>
+      </h2>
       <div class="task-list">
+
         <article class="task-card">
           <h3 class="task-title">Design login screen</h3>
+          <p class="task-desc">Sketch the sign-in and sign-up flow for the app.</p>
           <div class="task-meta">
             <span class="priority priority-high">High</span>
-            <time class="due-date" datetime="2026-12-28">Due 28 Dec</time>
+            <time class="due-date" datetime="2026-12-28">📅 28 Dec</time>
+            <span class="avatar" title="Sanjana">S</span>
           </div>
         </article>
 
         <article class="task-card">
           <h3 class="task-title">Write project README</h3>
+          <p class="task-desc">Explain features, setup steps and screenshots.</p>
           <div class="task-meta">
             <span class="priority priority-low">Low</span>
-            <time class="due-date" datetime="2026-12-30">Due 30 Dec</time>
+            <time class="due-date" datetime="2026-12-30">📅 30 Dec</time>
+            <span class="avatar" title="Sanjana">S</span>
           </div>
         </article>
 
         <article class="task-card">
           <h3 class="task-title">Plan sprint backlog</h3>
+          <p class="task-desc">List and prioritise the features for next week.</p>
           <div class="task-meta">
             <span class="priority priority-medium">Medium</span>
-            <time class="due-date" datetime="2026-12-29">Due 29 Dec</time>
+            <time class="due-date" datetime="2026-12-29">📅 29 Dec</time>
+            <span class="avatar" title="Sanjana">S</span>
           </div>
         </article>
+
       </div>
     </section>
 
-    <section class="column" id="in-progress">
-      <h2 class="column-title">In Progress <span class="task-count">(2)</span></h2>
+    <section class="column column-progress" id="in-progress">
+      <h2 class="column-title">
+        <span class="column-dot" aria-hidden="true"></span>
+        In Progress <span class="task-count">(2)</span>
+      </h2>
       <div class="task-list">
+
         <article class="task-card">
           <h3 class="task-title">Build Kanban column layout</h3>
+          <p class="task-desc">Three columns with CSS Grid and reusable cards.</p>
           <div class="task-meta">
             <span class="priority priority-high">High</span>
-            <time class="due-date" datetime="2026-12-24">Due 24 Dec</time>
+            <time class="due-date" datetime="2026-12-24">📅 24 Dec</time>
+            <span class="avatar" title="Sanjana">S</span>
           </div>
         </article>
 
         <article class="task-card">
           <h3 class="task-title">Choose colour palette</h3>
+          <p class="task-desc">Pick the theme colours and priority tags.</p>
           <div class="task-meta">
             <span class="priority priority-medium">Medium</span>
-            <time class="due-date" datetime="2026-12-25">Due 25 Dec</time>
+            <time class="due-date" datetime="2026-12-25">📅 25 Dec</time>
+            <span class="avatar" title="Sanjana">S</span>
           </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="column column-done" id="done">
+      <h2 class="column-title">
+        <span class="column-dot" aria-hidden="true"></span>
+        Done <span class="task-count">(1)</span>
+      </h2>
+      <div class="task-list">
+
+        <article class="task-card">
+          <h3 class="task-title">Set up Git repository</h3>
+          <p class="task-desc">Initialise the project and make the first commit.</p>
+          <div class="task-meta">
+            <span class="priority priority-low">Low</span>
+            <time class="due-date" datetime="2026-12-21">📅 21 Dec</time>
+            <span class="avatar" title="Sanjana">S</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
